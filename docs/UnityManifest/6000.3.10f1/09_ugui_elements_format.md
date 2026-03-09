@@ -68,3 +68,60 @@ MonoBehaviour:
 ## 結論
 uGUI を階層化していくためのパズルピース（親子関係の繋ぎ方、レイアウト、画像指定）が出揃いました。
 AI 側で `m_Father` と `RectTransform` のアンカーを計算し、`Image` に色・スプライトを流し込むテキスト出力を作れば、複雑にネストされたウィンドウUIなども完全にコードから事前構築が可能です。
+
+---
+
+## 4. Panel の子 Panel — stretch-to-parent パターン (ネスト)
+
+既存の Panel の子として、さらに Panel を追加した場合の YAML 差分を解析します。
+
+### 親 Panel の変化: `m_Children` への追加
+子 Panel を追加すると、**親の `RectTransform` の `m_Children` リストに子の fileID が追記**されます。
+
+```yaml
+--- !u!224 &1590368587   # 親 Panel の RectTransform
+RectTransform:
+  m_Children:
+  - {fileID: 1782902524}  # ← 追加された子 Panel の RectTransform ID
+  m_Father: {fileID: 1887417835}  # 親は Canvas
+```
+
+### 子 Panel 本体の構造
+子 Panel は、親 Panel と**全く同じ構成要素**（`GameObject` + `RectTransform` + `Image` + `CanvasRenderer`）で構成されます。
+
+```yaml
+--- !u!1 &1782902523
+GameObject:
+  m_Name: TopUI             # ← 子 Panel の名前
+  m_Layer: 5
+  m_Component:
+  - component: {fileID: 1782902524}   # RectTransform のみ (Canvas/Image は親からの継承)
+
+--- !u!224 &1782902524
+RectTransform:
+  m_Father: {fileID: 1590368587}  # 【重要】親 Panel の RectTransform ID を指定
+```
+
+### アンカーパターンの比較
+
+| パターン | AnchorMin | AnchorMax | AnchoredPosition | SizeDelta | Pivot | 用途 |
+|---|---|---|---|---|---|---|
+| **全画面 Stretch** | `{x:0, y:0}` | `{x:1, y:1}` | `{x:0, y:0}` | `{x:0, y:0}` | `{x:0.5, y:0.5}` | 親に完全フィット（Canvas や Panel の背景） |
+| **上部固定 (Top Anchor)** | `{x:0, y:1}` | `{x:1, y:1}` | `{x:0, y:-365}` | `{x:0, y:365}` | `{x:0.5, y:0}` | 上部固定・高さ 365px のヘッダー的な要素 |
+| **中央固定サイズ** | `{x:0.5, y:0.5}` | `{x:0.5, y:0.5}` | `{x:0, y:0}` | `{x:幅, y:高さ}` | `{x:0.5, y:0.5}` | 中央固定・サイズ指定 |
+
+> [!NOTE]
+> **Top Anchor の計算方法**
+> - `m_AnchorMin.y: 1` / `m_AnchorMax.y: 1` → 上辺に固定
+> - `m_AnchoredPosition.y: -365` → Pivot から上辺まで 365px 下（負値 = 下方向）
+> - `m_SizeDelta.y: 365` → 高さ 365px
+> - `m_Pivot.y: 0` → 要素の下辺を基準点とし、`AnchoredPosition` が下辺の位置を指す
+
+### AI 自動生成への応用
+```
+子 Panel を追加する手順:
+1. 子の GameObject・fileID を発行する
+2. 親 RectTransform の m_Children にその fileID を追記
+3. 子の RectTransform の m_Father に親の RectTransform fileID を指定
+4. アンカーパターンを目的に合わせて m_AnchorMin / m_AnchorMax / m_SizeDelta で指定
+```
