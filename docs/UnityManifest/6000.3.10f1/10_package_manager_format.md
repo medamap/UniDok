@@ -23,13 +23,27 @@ Unity プロジェクトの核となる「依存関係の管理」は、主に `
 2. **Git URL**: `"com.author.package": "https://github.com/..."` のようにリポジトリのURL（必要なら `#ブランチ名` や `?path=サブフォルダ`）を指定。
 3. **ローカルパス**: `"com.author.package": "file:../../MyLocalPackage"` のようにローカルの別フォルダを指定。
 
-## 2. 派生して生成されるファイル群 (NuGet パッケージの場合)
-今回は `NuGetForUnity` という「Unity内でNuGetパッケージを扱うための拡張アセット」を導入したため、Unity エンジン側の再コンパイルが走り、さらにアドオン特有の初期化設定ファイル群が `Assets/` に自動生成されました。
+## 2. バージョン固定 (`Packages/packages-lock.json`)
+Unity 2019以降は、npm と同様に `packages-lock.json` が生成され、インストールされたパッケージの厳密なバージョン（または Git のコミットハッシュ）がロックされます。
 
-- **`Assets/NuGet.config`**: NuGet の取得元サーバーやインストール先（`./Packages`）などを定義したXMLファイル。
-- **`Assets/packages.config`**: 実際にインストールした NuGet パッケージの一覧を記録するXMLファイル（まだ空）。
+例えば、Git URL 経由でパッケージ（例: `com.cysharp.r3`）をインストールした場合、以下のように**コミットのハッシュ値**が書き込まれ、複数人での開発環境を完全に一致させる仕組みが働きます。
 
-※ 通常の純粋な Unity パッケージの場合は、`Packages/manifest.json` と、そのバージョン固定情報を記録する `Packages/packages-lock.json`（存在する場合）が書き換わるのみです。
+```json
+    "com.cysharp.r3": {
+      "version": "https://github.com/Cysharp/R3.git?path=src/R3.Unity/Assets/R3.Unity",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.modules.imgui": "1.0.0"
+      },
+      "hash": "dc69078430149db8cd93069f502cefe148745b4b" // ← ここでコミットが固定される
+    }
+```
+CI/CD 環境や自動生成する際には、この `packages-lock.json` もバージョン管理に含めることで、常に同じバージョンが復元されます。
+
+## 3. 派生して生成されるファイル群 (NuGetForUnity 等の特殊パッケージの場合)
+`NuGetForUnity` などの一部の「初期化スクリプト内包アセット」を導入した場合は、Unity エンジン側の再コンパイルが走った後、アドオン特有の初期化設定ファイル群（`Assets/NuGet.config` など）が自動生成されることがあります。
+しかし通常の純粋な UPM パッケージ（今回の `R3` など）の場合は、`Assets/` 以下を汚染することなく `Packages/` フォルダ内（実態はグローバルキャッシュから参照される）だけで完全に完結します。
 
 ## 結論とオートメーションへの教訓
 AIや自動生成スクリプトが「特定のSDK（VRChatSDKなど）やパッケージに依存したプロジェクト」を構築するためのルールは、非常にシンプルです。
