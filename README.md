@@ -16,6 +16,13 @@
 - YAMLパーサ（YamlDotNet など）
 - JSON設定ファイル対応
 
+## 謝辞 (Acknowledgments)
+
+本プロジェクトの TMP フォントアセット自動生成機能において、標準的な日本語文字セットのフォールバックとして、以下の Gist にて共有されているデータを利用させていただいております。有益なデータを公開してくださっていることに深く感謝いたします。
+
+- **Japanese character set for TextMesh Pro** by [kgsi](https://gist.github.com/kgsi)
+  - URL: [https://gist.github.com/kgsi/ed2f1c5696a2211c1fd1e1e198c96ee4](https://gist.github.com/kgsi/ed2f1c5696a2211c1fd1e1e198c96ee4)
+
 ## ライセンス
 
 MIT License

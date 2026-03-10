@@ -54,37 +54,73 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets/Packages/System.Collections.Immutable.8.0.0/LICENSE.TXT" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMPro.cginc" />
     <None Include="Assets/Packages/Microsoft.NET.StringTools.17.8.3/notices/THIRDPARTYNOTICES.txt" />
     <None Include="Assets/Packages/System.Collections.Immutable.8.0.0/lib/netstandard2.0/System.Collections.Immutable.xml" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader" />
+    <None Include="Assets/Fonts/Rampart_One/OFL.txt" />
     <None Include="Assets/Packages/System.Threading.Channels.8.0.0/THIRD-PARTY-NOTICES.TXT" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader" />
     <None Include="Assets/Packages/MessagePack.Annotations.3.1.4/lib/netstandard2.0/MessagePack.Annotations.xml" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader" />
     <None Include="Assets/TutorialInfo/StyleSheets/ReadmeEditor.uss" />
     <None Include="Assets/Packages/System.Collections.Immutable.8.0.0/useSharedDesignerContext.txt" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader" />
     <None Include="Assets/Packages/System.Threading.Channels.8.0.0/LICENSE.TXT" />
+    <None Include="Assets/Fonts/Yuji_Mai/OFL.txt" />
     <None Include="Assets/Packages/MessagePack.3.1.4/lib/netstandard2.1/MessagePack.xml" />
     <None Include="Assets/Packages/System.Threading.Channels.8.0.0/lib/netstandard2.1/System.Threading.Channels.dll" />
     <None Include="Assets/Packages/System.Collections.Immutable.8.0.0/lib/netstandard2.0/System.Collections.Immutable.dll" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader" />
+    <None Include="Assets/Fonts/Noto_Serif_JP/README.txt" />
     <None Include="Assets/Packages/Microsoft.Bcl.AsyncInterfaces.6.0.0/THIRD-PARTY-NOTICES.TXT" />
+    <None Include="Assets/Fonts/Hachi_Maru_Pop/OFL.txt" />
+    <None Include="Assets/Fonts/Noto_Sans_JP/OFL.txt" />
+    <None Include="Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl" />
     <None Include="Assets/Packages/Microsoft.Bcl.TimeProvider.8.0.0/lib/netstandard2.0/Microsoft.Bcl.TimeProvider.dll" />
     <None Include="Assets/Packages/MessagePack.Annotations.3.1.4/lib/netstandard2.0/MessagePack.Annotations.dll" />
     <None Include="Assets/Packages/System.Collections.Immutable.8.0.0/THIRD-PARTY-NOTICES.TXT" />
     <None Include="Assets/Packages/Microsoft.NET.StringTools.17.8.3/lib/netstandard2.0/Microsoft.NET.StringTools.xml" />
     <None Include="Assets/Packages/Microsoft.Bcl.TimeProvider.8.0.0/lib/netstandard2.0/Microsoft.Bcl.TimeProvider.xml" />
     <None Include="Assets/Packages/Microsoft.Bcl.TimeProvider.8.0.0/LICENSE.TXT" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader" />
     <None Include="Assets/Packages/Microsoft.Bcl.TimeProvider.8.0.0/useSharedDesignerContext.txt" />
+    <None Include="Assets/Fonts/BIZ_UDPGothic/OFL.txt" />
+    <None Include="Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF.shader" />
     <None Include="Assets/Packages/Microsoft.Bcl.TimeProvider.8.0.0/THIRD-PARTY-NOTICES.TXT" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader" />
+    <None Include="Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt" />
     <None Include="Assets/Packages/Microsoft.Bcl.AsyncInterfaces.6.0.0/LICENSE.TXT" />
     <None Include="Assets/Packages/System.Threading.Channels.8.0.0/useSharedDesignerContext.txt" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc" />
+    <None Include="Assets/Fonts/Noto_Serif_JP/OFL.txt" />
     <None Include="Assets/TutorialInfo/StyleSheets/ReadmeEditorLight.uss" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc" />
     <None Include="Assets/Packages/System.Threading.Channels.8.0.0/lib/netstandard2.1/System.Threading.Channels.xml" />
     <None Include="Assets/Packages/Microsoft.Bcl.AsyncInterfaces.6.0.0/lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll" />
     <None Include="Assets/Packages/Microsoft.Bcl.AsyncInterfaces.6.0.0/useSharedDesignerContext.txt" />
+    <None Include="Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt" />
     <None Include="Assets/Packages/Microsoft.NET.StringTools.17.8.3/lib/netstandard2.0/Microsoft.NET.StringTools.dll" />
+    <None Include="Assets/Fonts/Potta_One/OFL.txt" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader" />
+    <None Include="Assets/Fonts/WDXL_Lubrifont_JP_N/OFL.txt" />
+    <None Include="Assets/Fonts/BIZ_UDPMincho/OFL.txt" />
+    <None Include="Assets/Fonts/Noto_Sans_JP/README.txt" />
     <None Include="Assets/Packages/R3.1.3.0/lib/netstandard2.1/R3.xml" />
     <None Include="Assets/Packages/MessagePack.3.1.4/lib/netstandard2.1/MessagePack.dll" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader" />
     <None Include="Assets/Packages/Microsoft.Bcl.AsyncInterfaces.6.0.0/lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.xml" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader" />
+    <None Include="Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader" />
     <None Include="Assets/TutorialInfo/StyleSheets/ReadmeEditorDark.uss" />
+    <None Include="Assets/Fonts/DotGothic16/OFL.txt" />
     <None Include="Assets/Packages/R3.1.3.0/lib/netstandard2.1/R3.dll" />
+    <None Include="Assets/Fonts/japanese_full.txt" />
+    <None Include="Assets/TextMesh Pro/Shaders/TMP_Sprite.shader" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
@@ -661,6 +697,10 @@
     </Reference>
     <Reference Include="Microsoft.NET.StringTools">
       <HintPath>Assets/Packages/Microsoft.NET.StringTools.17.8.3/lib/netstandard2.0/Microsoft.NET.StringTools.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Mono.Cecil">
@@ -1247,6 +1287,10 @@
       <HintPath>Library/ScriptAssemblies/PPv2URPConverters.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Unity.EditorCoroutines.Editor">
+      <HintPath>Library/ScriptAssemblies/Unity.EditorCoroutines.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="R3.Unity">
       <HintPath>Library/ScriptAssemblies/R3.Unity.dll</HintPath>
       <Private>False</Private>
@@ -1369,6 +1413,10 @@
     </Reference>
     <Reference Include="Unity.Multiplayer.Center.Common">
       <HintPath>Library/ScriptAssemblies/Unity.Multiplayer.Center.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="McpUnity.Editor">
+      <HintPath>Library/ScriptAssemblies/McpUnity.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.Burst">
